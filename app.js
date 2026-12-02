@@ -563,7 +563,9 @@
       if(b!=null){ totalB+=b; countB++; }
       let diff = '—';
       if(a!=null && b!=null){ const d = a - b; diff = (d>=0?`+${d}`:d); }
-      html += `<tr><td>${name}</td><td>${a==null?'—':a}</td><td>${b==null?'—':b}</td><td>${diff}</td></tr>`;
+      const subject = document.createElement('span');
+      subject.textContent = name;
+      html += `<tr><td>${subject.innerHTML}</td><td>${a==null?'—':a}</td><td>${b==null?'—':b}</td><td>${diff}</td></tr>`;
     });
     html += `</tbody></table>`;
     html += `<div class="compare-summary"><div class="badge">あなた 合計: ${Math.round(totalA*100)/100} 平均: ${countA?Math.round((totalA/countA)*100)/100:0}</div><div class="badge">共有者 合計: ${Math.round(totalB*100)/100} 平均: ${countB?Math.round((totalB/countB)*100)/100:0}</div></div>`;
